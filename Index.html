@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MKB Online Security</title>
+
+<style>
+:root{
+  --bg:#0b0f14;
+  --card:rgba(255,255,255,.06);
+  --stroke:rgba(255,255,255,.12);
+  --text:#f2f2f2;
+  --muted:#b8b8b8;
+  --accent:#39ff14;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:radial-gradient(900px 600px at 10% 10%,rgba(57,255,20,.12),transparent 60%),var(--bg);
+  color:var(--text);
+}
+header{
+  position:sticky;top:0;
+  backdrop-filter:blur(12px);
+  background:rgba(11,15,20,.6);
+  border-bottom:1px solid var(--stroke);
+  z-index:10;
+}
+nav{
+  max-width:1100px;
+  margin:auto;
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  margin-left:14px;
+  padding:6px 10px;
+  border-radius:10px;
+}
+nav a:hover{background:var(--card)}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:30px 16px 120px;
+}
+section{margin-bottom:40px}
+.card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  padding:20px;
+  margin-top:14px;
+}
+h1{font-size:40px;margin:0 0 10px}
+h2{margin:0 0 10px}
+p{color:var(--muted)}
+ul{color:var(--muted)}
+button{
+  border-radius:14px;
+  border:1px solid var(--stroke);
+  background:rgba(0,0,0,.3);
+  color:var(--text);
+  padding:10px 14px;
+  cursor:pointer;
+}
+button.primary{
+  background:rgba(57,255,20,.15);
+  border-color:rgba(57,255,20,.4);
+}
+
+/* Chat */
+#chatBtn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:rgba(57,255,20,.18);
+  border:1px solid rgba(57,255,20,.4);
+}
+#chat{
+  position:fixed;
+  right:18px;
+  bottom:70px;
+  width:min(420px, calc(100vw - 36px));
+  max-height:70vh;
+  display:none;
+  flex-direction:column;
+  background:rgba(11,15,20,.8);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  overflow:hidden;
+}
+#chatTop{
+  padding:10px 12px;
+  border-bottom:1px solid var(--stroke);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+#chatTop .sub{font-size:12px;color:var(--muted)}
+#messages{
+  padding:12px;
+  overflow:auto;
+  flex:1;
+}
+.msg{
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--stroke);
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:8px;
+  white-space:pre-wrap;
+}
+.user{background:rgba(57,255,20,.12)}
+#chat form{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  border-top:1px solid var(--stroke);
+}
+#chat input{
+  flex:1;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid var(--stroke);
+  background:rgba(0,0,0,.3);
+  color:white;
+  outline:none;
+}
+.smallnote{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <strong>MKB Online Security</strong>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#over">Over ons</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section id="home">
+  <h1>Cybersecurity voor het MKB</h1>
+  <p>Bescherm je bedrijf tegen phishing, ransomware en datalekken — praktisch en betaalbaar.</p>
+  <button class="primary" onclick="openChat()">Praat met security assistent</button>
+  <div class="smallnote">Let op: voor echte GPT-5 antwoorden op GitHub Pages heb je een backend/proxy nodig (API key mag nooit in de browser).</div>
+</section>
+
+<section id="diensten" class="card">
+  <h2>Diensten</h2>
+  <ul>
+    <li>Security QuickScan</li>
+    <li>Microsoft 365 / Google Workspace hardening</li>
+    <li>Phishing & awareness training</li>
+    <li>Back-up & herstel strategie</li>
+    <li>Incident response voorbereiding</li>
+  </ul>
+</section>
+
+<section id="prijzen" class="card">
+  <h2>Prijzen (indicatie)</h2>
+  <ul>
+    <li>QuickScan — vanaf €499</li>
+    <li>Hardening traject — vanaf €999</li>
+    <li>Doorlopende beveiliging — maandabonnement</li>
+  </ul>
+</section>
+
+<section id="over" class="card">
+  <h2>Over ons</h2>
+  <p>Wij maken cybersecurity begrijpelijk voor ondernemers. Geen paniekverhalen, maar concrete verbeteringen.</p>
+</section>
+
+<section id="contact" class="card">
+  <h2>Contact</h2>
+  <p>Plan een intake of gebruik de AI-assistent voor direct advies.</p>
+</section>
+
+</main>
+
+<button id="chatBtn" onclick="openChat()">💬 Security chat</button>
+
+<div id="chat" aria-live="polite">
+  <div id="chatTop">
+    <div>
+      <div><b>AI Security Assistent</b></div>
+      <div class="sub">Deel geen wachtwoorden / persoonsgegevens</div>
+    </div>
+    <button onclick="closeChat()">Sluiten</button>
+  </div>
+
+  <div id="messages"></div>
+
+  <form onsubmit="sendMessage(event)">
+    <input id="input" placeholder="Typ je vraag..." autocomplete="off" />
+    <button type="submit">▶</button>
+  </form>
+</div>
+
+<script>
+/**
+ * Zet dit naar je eigen backend/proxy endpoint zodra je die hebt.
+ * Voorbeeld: https://jouw-proxy.vercel.app/api/chat
+ */
+const CHAT_ENDPOINT = ""; // <-- leeg = demo mode (GitHub Pages proof)
+
+const messagesEl = document.getElementById("messages");
+const chatEl = document.getElementById("chat");
+const inputEl = document.getElementById("input");
+
+function openChat(){
+  chatEl.style.display = "flex";
+  if(messagesEl.childElementCount === 0){
+    addMsg("Hoi! Ik ben je MKB cybersecurity assistent. Waar wil je je bedrijf beter tegen beschermen? (bv. phishing, ransomware, wachtwoorden, M365, back-ups)");
+    addMsg("Tip: Plaats je OpenAI API-key nooit in GitHub Pages. Gebruik een proxy/back-end.", false);
+  }
+}
+
+function closeChat(){
+  chatEl.style.display = "none";
+}
+
+function addMsg(text, user=false){
+  const div = document.createElement("div");
+  div.className = "msg" + (user ? " user" : "");
+  div.textContent = text;
+  messagesEl.appendChild(div);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+async function sendMessage(e){
+  e.preventDefault();
+  const text = inputEl.value.trim();
+  if(!text) return;
+
+  addMsg(text, true);
+  inputEl.value = "";
+
+  // Demo-mode: zonder backend kan GitHub Pages geen veilige GPT call doen
+  if(!CHAT_ENDPOINT){
+    addMsg("✅ UI werkt. Voor echte GPT-5 antwoorden moet je een backend/proxy hebben.\n\nWil je dat ik je de kleinste mogelijke Vercel/Cloudflare proxy geef die je direct kunt deployen?");
+    return;
+  }
+
+  try{
+    const resp = await fetch(CHAT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type":"application/json" },
+      body: JSON.stringify({ message: text })
+    });
+
+    const data = await resp.json();
+    if(!resp.ok) throw new Error(data?.error || "Onbekende fout");
+    addMsg(data.reply || "Geen antwoord ontvangen.");
+  }catch(err){
+    addMsg("Oeps—dat ging mis: " + err.message);
+  }
+}
+</script>
+
+</body>
+</html>
